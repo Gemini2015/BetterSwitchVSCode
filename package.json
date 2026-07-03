@@ -1,0 +1,85 @@
+{
+  "name": "better-switch",
+  "displayName": "Better Switch",
+  "description": "通过循环组配置模型，支持扩展名切换、目录替换、文件名后缀替换等多种文件切换模式",
+  "version": "1.0.0",
+  "publisher": "ChrisCheng",
+  "license": "MIT",
+  "icon": "icon/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "betterSwitch.switch",
+        "title": "Better Switch: Switch File"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "betterSwitch.switch",
+        "key": "alt+o",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Better Switch",
+      "properties": {
+        "betterSwitch.switchRules": {
+          "type": "array",
+          "default": [
+            {
+              "type": "extensions",
+              "cycle": [
+                ["h", "hpp", "hxx", "hh"],
+                ["cpp", "c", "cc", "cxx", "m", "mm", "ipp", "inl"]
+              ]
+            },
+            {
+              "type": "directories",
+              "cycle": [["Public"], ["Private"]]
+            }
+          ],
+          "description": "文件切换规则列表。每条规则定义一个循环组，Alt+O 按顺序在组内切换。",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["extensions", "directories", "suffixes"],
+                "description": "规则类型"
+              },
+              "cycle": {
+                "type": "array",
+                "description": "循环槽位，每个槽位是别名数组",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "required": ["type", "cycle"]
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}
